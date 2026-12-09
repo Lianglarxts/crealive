@@ -1,6 +1,6 @@
 {
-  "name": "Bubbles",
-  "short_name": "Bubbles",
+  "name": "Crealive",
+  "short_name": "Crealive",
   "description": "A map of things people left behind. Take your block for a walk.",
   "start_url": "./?app=1&pwa=1",
   "scope": "./",

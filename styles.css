@@ -1,4 +1,4 @@
-/* bubble — dark grid theme */
+/* Crealive — dark grid theme */
 :root {
   --bg: #0A0A0B;
   --panel: #141416;
@@ -601,7 +601,7 @@ html.mock[data-theme="light"] .mock-side .mk { color: #151515; }
 .si-brand { position: absolute; left: var(--cx, 50%); top: var(--top, 38%); transform: translateX(-50%); opacity: 0;
   transition: top .9s var(--ease), left .9s var(--ease), opacity .45s var(--ease); }
 .si-lock { display: block; width: var(--sz, 162px); aspect-ratio: 640 / 800; background: var(--ii);
-  -webkit-mask: url("assets/lockup.png?v=34") center / contain no-repeat; mask: url("assets/lockup.png?v=34") center / contain no-repeat;
+  -webkit-mask: url("assets/lockup.png?v=35") center / contain no-repeat; mask: url("assets/lockup.png?v=35") center / contain no-repeat;
   transition: width .9s var(--ease); }
 .signin.up .si-brand { top: var(--uptop, 20%); left: 50%; opacity: 1; }
 .signin.up .si-lock { width: var(--upsz, 110px); }

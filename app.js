@@ -5,8 +5,8 @@ if (window.__mock) {
   const q = new URLSearchParams(location.search); q.set("app", "1"); q.set("b", (document.currentScript && document.currentScript.src.split("v=")[1]) || Date.now()); // fresh app copy each build
   const stage = document.createElement("div"); stage.className = "mock-stage";
   stage.innerHTML = `<div class="device-box"><div class="device"><i class="btn l1"></i><i class="btn l2"></i><i class="btn l3"></i><i class="btn r1"></i><i class="btn r2"></i>
-    <iframe title="bubble prototype" src="${location.pathname}?${q}" allow="camera; microphone; geolocation; accelerometer; gyroscope; magnetometer"></iframe></div></div>
-    <aside class="mock-side"><div class="mk">bubble</div><p>a map of things people left behind. walk within 50 m to open them.</p>
+    <iframe title="Crealive prototype" src="${location.pathname}?${q}" allow="camera; microphone; geolocation; accelerometer; gyroscope; magnetometer"></iframe></div></div>
+    <aside class="mock-side"><div class="mk">Crealive</div><p>a map of things people left behind. walk within 50 m to open them.</p>
     <p>hold the map to teleport · tap a pin twice to open · + to leave something</p><div class="qr" id="mockQr"></div><p>scan to open on your phone — ar uses the camera there.</p></aside>`;
   document.body.appendChild(stage);
   const box = stage.querySelector(".device-box"), dev = stage.querySelector(".device");
