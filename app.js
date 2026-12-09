@@ -1711,30 +1711,20 @@ function updLocate() {
 locEl.onclick = e => { e.stopPropagation(); vib(8); map.flyTo({ center: [S.me.lng, S.me.lat], zoom: Math.max(map.getZoom(), 15.2), duration: 900, essential: true }); };
 /* ---------------- intro: logo animation → sign in → map ---------------- */
 function runIntro() {
-  const el = $("#intro"), vid = $("#splashVid"), end = $("#splashEnd"), q = new URLSearchParams(location.search);
+  const el = $("#intro"), q = new URLSearchParams(location.search);
   if (q.get("skip") === "1" || !el) { el && el.remove(); introFinished(); return; }
-  const t = theme === "light" ? "light" : "dark", si = $("#signin"), skip = $("#skipSplash");
-  el.dataset.t = t; vid.src = `assets/intro-${t}.mp4?v=27`; end.src = `assets/intro-${t}-end.jpg?v=27`;
-  el.appendChild(skip);                                                 // skip stays tappable through the hold
-  let held = false, risen = false, timer = 0;
-  function placeBrand() {                                               // the lockup sits exactly on the video's logo, still invisible
-    const r = el.getBoundingClientRect(), W = r.width, H = r.height, k = Math.max(W / 540, H / 940);
-    const ox = (W - 540 * k) / 2, oy = (H - 940 * k) / 2, b = $("#siBrand").style;
-    b.setProperty("--cx", `${ox + 270.75 * k}px`); b.setProperty("--top", `${oy + 371.5 * k}px`); b.setProperty("--sz", `${162 * k}px`);
+  const t = theme === "light" ? "light" : "dark", si = $("#signin");
+  el.dataset.t = t; $("#splash").remove();                            // no intro video: the Crealive logo rises straight into sign-in
+  function placeBrand() {                                               // start the lockup centred and invisible, then lift it
+    const r = el.getBoundingClientRect(), W = r.width, H = r.height, b = $("#siBrand").style;
+    b.setProperty("--cx", `${W / 2}px`); b.setProperty("--top", `${H * .34}px`); b.setProperty("--sz", `${Math.min(162, W * .4)}px`);
     si.hidden = false;
     const body = $(".si-body"), bt = body.getBoundingClientRect().top - r.top - 18;
     const sz = Math.max(64, Math.min(128, (bt - 120) / 1.25 * .62)), bh = sz * 1.25;
     b.setProperty("--upsz", `${sz}px`); b.setProperty("--uptop", `${Math.max(64, 56 + (bt - 56 - bh) * .46)}px`);
   }
-  // hold on the video's own last frame (no swap), then the logo lifts off and the video fades under it while it moves
-  const hold = () => { if (held) return; held = true; clearTimeout(timer); placeBrand(); timer = setTimeout(rise, 2000); };   // ~2 s on the logo
-  function rise() { if (risen) return; risen = true; clearTimeout(timer); held = true;
-    if (si.hidden) placeBrand(); void si.offsetWidth;
-    el.classList.add("risen"); si.classList.add("up"); $("#splash").classList.add("gone"); }
-  vid.addEventListener("ended", hold);
-  vid.play().catch(() => { end.hidden = false; hold(); });             // autoplay refused (low-power mode): show the last frame instead
-  setTimeout(() => { if (!held && vid.currentTime === 0) { end.hidden = false; hold(); } }, 4500);
-  skip.onclick = e => { e.stopPropagation(); vib(6); rise(); };
+  placeBrand(); void si.offsetWidth;
+  requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.add("risen"); si.classList.add("up"); }));
   $$("#signin .si-btn").forEach(b => b.onclick = () => {
     if (el.classList.contains("busy")) return; el.classList.add("busy"); b.classList.add("loading"); vib(8);
     setTimeout(() => { toast(`signed in with ${b.dataset.p} · demo`); finish(); }, 900);
